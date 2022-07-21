@@ -1,3 +1,5 @@
+This document describes setting up a VirtualBox test environment for Suricata IPS modes.  It requires creating 2 VMs on your machine. One VM is the IPS machine with 2 network interfaces, the second is a virtual machine that can only access the internet via the IPS machine. This is done by giving the IPS machine a normal network interface that can access the internet, and a second interface on a host only network.  The client (aka protected) VM only has a host only network interface.
+
 ## Virtual Machine: IPS
 
 The first VM will operate as your IPS machine. The first interface can be left as the default (NAT), but bridged to your hosts network interface works fine as well. This first interface will be your EXTERNAL interface.
