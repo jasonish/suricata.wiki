@@ -2,7 +2,7 @@
 
 The first VM will operate as your IPS machine. The first interface can be left as the default (NAT), but bridged to your hosts network interface works fine as well. This first interface will be your EXTERNAL interface.
 
-In the VM Network settings you must also create a second network adapter:
+In the VM Network settings you must also create a second network adapter, this will be the INTERNAL interface:
 - Type: Host-only Adapter
 - Name: vboxnet0 (choosing another name is probably OK)
 
@@ -25,3 +25,11 @@ The client VM can run any operating system you want.
 - Start Suricata: `suricata --af-packet`
 
 With Suricata running your client VM should now be able to access the internet. You might have to toggle the client VMs network interface on and off to force it to renew its IP address, or wait a few minutes.
+
+## Testing NFQ
+
+The virtual machines are already in a configuration that should enable NFQ IPS testing as well. However, this gets a little more distribution specific these days. Essentially you want to NAT your INTERNAL interface to your EXTERNAL interface, giving it its own IP address range, no different than when creating a Linux home firewall.  Then you can use nfqueue to route traffic to Suricata for inspection. More information on the subject can be found at https://suricata.readthedocs.io/en/suricata-6.0.6/setting-up-ipsinline-for-linux.html#setting-up-ips-with-netfilter.
+
+### Testing NFQ With AlmaLinux 9
+
+TODO!!
