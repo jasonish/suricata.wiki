@@ -1,1 +1,1 @@
-[Link Text](VirtualBoxIpsTest).
+* [VirtualBox IPS Test Setup](VirtualBoxIpsTestSetup).
