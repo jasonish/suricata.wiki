@@ -18,3 +18,10 @@ By using the same host-only adapter in the client VM as the IPS VM, they are eff
 
 The client VM can run any operating system you want.
 
+## Testing AF-PACKET
+
+- Use `ip a` to get the names of the network interfaces in your IPS VM.
+- Using the 2 network interface names, configure the `af-packet` section of your configuration for `ips` or `tap`. See https://suricata.readthedocs.io/en/suricata-6.0.6/setting-up-ipsinline-for-linux.html#settings-up-ips-at-layer-2 for more information.
+- Start Suricata: `suricata --af-packet`
+
+With Suricata running your client VM should now be able to access the internet. You might have to toggle the client VMs network interface on and off to force it to renew its IP address, or wait a few minutes.
