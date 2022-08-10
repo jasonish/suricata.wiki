@@ -28,6 +28,19 @@ The client VM can run any operating system you want.
 
 With Suricata running your client VM should now be able to access the internet. You might have to toggle the client VMs network interface on and off to force it to renew its IP address, or wait a few minutes.
 
+## Classic Ethernet Bridge
+
+To rule out issues with Suricata when testing an AF_PACKET IPS scenario, it can be useful to setup a proper Linux bridge between the 2 interfaces:  Assuming `eth0` as *EXTERNAL* and `eth1` as *INTERNAL*:
+
+```
+ip link add name bridge0 type bridge
+ip link set bridge0 up
+ip link set eth0 master bridge0
+ip link set eth1 master bridge0
+```
+
+Your *protected* host should now be able to access the internet.  If this doesn't work, it is unlikely the Suricata AF_PACKET IPS mode will work. Note: Before going back to Suricata be sure to undo the above, or reset the IPS box.
+
 ## Testing NFQ
 
 The virtual machines are already in a configuration that should enable NFQ IPS testing as well. However, this gets a little more distribution specific these days. Essentially you want to NAT your INTERNAL interface to your EXTERNAL interface, giving it its own IP address range, no different than when creating a Linux home firewall.  Then you can use nfqueue to route traffic to Suricata for inspection. More information on the subject can be found at https://suricata.readthedocs.io/en/suricata-6.0.6/setting-up-ipsinline-for-linux.html#setting-up-ips-with-netfilter.
